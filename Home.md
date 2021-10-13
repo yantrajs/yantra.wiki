@@ -13,3 +13,6 @@ Expression compiler is similar to .NET's Linq Expression LambdaCompiler and supp
 ## YantraJS.Core
 
 YantraJS.Core is a JavaScript engine, which contains Scanner, Parser and Compiler which compiles JavaScript AST to ExpressionCompiler Expressions. That in turn are converted to IL and it can be saved.
+
+## ECMAScript Conformance
+Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% is little out of scope as it is very huge and Yantra is only one year old.  We are focusing on supporting most used JavaScript patterns instead of targeting 100% compliance due to limited development bandwidth.
