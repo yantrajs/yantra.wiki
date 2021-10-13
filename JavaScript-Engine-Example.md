@@ -1,3 +1,10 @@
+# There three kinds of JavaScript contexts
+1. JSContext - plain JavaScript context
+2. JSModuleContext - context with modules and clr support
+3. YantraJSContext - context with modules, clr and CSX Module support
+
+# JSContext
+
 ## Synchronous
 
 FastEval is single threaded method that will compile and execute JavaScript, it will not wait for any `setTimeout` and it will not resolve any promises. It is useful for simple calculations.
@@ -83,7 +90,7 @@ Console.WriteLine(context.FastEval("var uri = createUri('https://yantrajs.com');
 ## Naming Convention
 All CLR public methods/properties are available in JavaScript as camel case to maintain JavaScript naming convention.
 
-## JSModuleContext
+# JSModuleContext
 
 To use Modules, you can create `JSModuleContext`. This context exposes `clr` module which has following features.
 
@@ -124,3 +131,74 @@ Basic type conversions are as follow.
 | IList                                                  	| array                        	|
 | Task                                                   	| Promise                      	|
 | any other CLR type                                     	| object (wrapped in ClrProxy) 	|
+
+# YantraJSContext
+
+We have added CSX module support to easily create and integrate CSX modules in JavaScript. This is easy to ship module as source code. 
+
+Yantra gives higher precedence to CSX module over JavaScript module with same file name. This gives us ability to create two files for the same module. So when you are executing script in Yantra, Yantra will use CSX module and Node can continue to use JavaScript module for the same name.
+
+## CSX Module Delegate Export
+
+CSX module can have a `ModuleDelegate` defined as `void Module(JSValue exports, JSValue require, JSValue module, string __filename, string __dirname)`.
+
+This is helpful when you want to load other JavaScript modules and invoke a custom logic. Importing other CSX files inside CSX are not supported, this is by design as we want to maintain dependency as JavaScript modules and do not want to create dependency graph of CSX.
+
+```c#
+#r "nuget: YantraJS.Core,1.0.18"
+using System;
+using System.Linq;
+using YantraJS.Core;
+using YantraJS.Core.Clr;
+
+static void Module(JSValue exports, JSValue require, JSValue module, string __filename, string __dirname) {
+
+    // load some other JavaScript module    
+    var importedModule = require.Call(new JSString("other-module"));
+    var importedFun = importedModule["namedImport"]
+
+    // named export
+    exports["namedExport"] = JSNumber.Zero;
+
+    // export *
+    module[KeyStrings.exports] = new JSFunction((in Arguments a) => {
+        // do something here...
+        // a.This is `this`
+        return JSUndefined.Value;
+    }, "Function Description");
+}
+
+return (JSModuleDelegate)Module;
+```
+
+## CSX Module Export Type
+
+Exporting C# Type as module is easier compared to Module delegate, but you cannot import other modules in it.
+```c#
+#r "nuget: YantraJS.Core,1.0.18"
+using System;
+using System.Linq;
+using YantraJS.Core;
+using YantraJS.Core.Clr;
+
+
+// Export attribute with parameter is considered as `*`
+[Export]
+// Named Export
+[Export("url")]
+// Default export
+[DefaultExport]
+public class JSUrl {
+
+    private Uri uri;
+
+    public JSUrl(in Arguments a) {
+        this.uri = new Uri(a.Get1().ToString());
+    }
+
+    public string Host => uri.Host;
+
+}
+```
+
+The only drawback here is you cannot import other JavaScript modules.
