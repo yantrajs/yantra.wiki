@@ -1,3 +1,4 @@
+# Managed JavaScript Runtime
 YantraJS is a JavaScript runtime written in .NET Standard. Yantra has two components, 
 
 ## .NET Standard 2.0
@@ -16,3 +17,31 @@ YantraJS.Core is a JavaScript engine, which contains Scanner, Parser and Compile
 
 ## ECMAScript Conformance
 Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% is little out of scope as it is very huge and Yantra is only one year old.  We are focusing on supporting most used JavaScript patterns instead of targeting 100% compliance due to limited development bandwidth.
+
+# Features
+
+# Features
+1. Compiles JavaScript to .Net Assembly 
+2. Strict Mode Only JavaScript*
+3. Arrow functions
+4. Classes
+5. Enhanced object literals
+6. Template strings and tagged templates
+7. Destructuring
+8. `let` `const`
+9. Map, Set, WeakMap, WeakSet
+10. Symbols
+11. Subclassable built-ins
+12. Binary and Octal literals
+13. Module support
+14. Null coalesce
+15. Optional property chain `identifier?.[]`, `identifier?.(`, `identifier?.identifier`
+16. Rest, Default and Spread Parameters
+17. Generators, iterators, for..of
+18. Async/Await
+19. Optional parameters
+20. Many ES5 + ES6 features
+21. CommonJS Module Support
+22. CSX Module support
+
+`*` Most JavaScript today is available in strict mode, we do not feel any need to support non strict mode as modules are strict by default.
