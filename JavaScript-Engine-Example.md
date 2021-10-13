@@ -128,7 +128,6 @@ Basic type conversions are as follow.
 | string, char                                           	| string                       	|
 | DateTime, DateTimeOffset                               	| Date                         	|
 | IEnumerable                                            	| iterable                     	|
-| IList                                                  	| array                        	|
 | Task                                                   	| Promise                      	|
 | any other CLR type                                     	| object (wrapped in ClrProxy) 	|
 
