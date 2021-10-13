@@ -19,8 +19,6 @@ YantraJS.Core is a JavaScript engine, which contains Scanner, Parser and Compile
 Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% is little out of scope as it is very huge and Yantra is only one year old.  We are focusing on supporting most used JavaScript patterns instead of targeting 100% compliance due to limited development bandwidth.
 
 # Features
-
-# Features
 1. Compiles JavaScript to .Net Assembly 
 2. Strict Mode Only JavaScript*
 3. Arrow functions
