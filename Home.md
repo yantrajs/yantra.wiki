@@ -40,6 +40,7 @@ Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% i
 19. Optional parameters
 20. Many ES5 + ES6 features
 21. CommonJS Module Support
-22. CSX Module support
+21. Easily marshal CLR Object to JavaScript and other way around
+23. CSX Module support
 
 `*` Most JavaScript today is available in strict mode, we do not feel any need to support non strict mode as modules are strict by default.
