@@ -1,5 +1,5 @@
 # Managed JavaScript Runtime
-YantraJS is a JavaScript runtime written in .NET Standard. Yantra has two components, 
+YantraJS is a JavaScript runtime written in .NET Standard. Yantra has two components, Expression Compiler and JavaScript engine.
 
 ## .NET Standard 2.0
 Since this is written in .NET Standard 2.0, it runs everywhere except iOS which enforces JIT restrictions. However, there may be a way to interpret IL with mono interpreter but we haven't explored it yet.
