@@ -201,3 +201,7 @@ public class JSUrl {
 ```
 
 The only drawback here is you cannot import other JavaScript modules.
+
+## Alternative to Razor View in ASP.NET Core
+
+We have created our website using JavaScript as view instead of Razor view, though it started as a simple application, but we realized that by using JavaScript as view, we can easily plugin Server Side Rendering and improve page delivery speed. However, using traditional JSDom is not yet supported due  to very heavy dependency on various built in node modules. But you can easily create a wrapper with mocks to render content of your React/Angular components on server easily with YantraJS. Check out source code for our website at [Github Repository for YantraJS Website](https://github.com/yantrajs/web-site)
