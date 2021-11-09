@@ -81,7 +81,7 @@ Custom CLR types can be wrapped in `ClrProxy` which will allow you to call any m
 context["createUri"] = context.CreateFunction((in Arguments a) => {
     var uri = new Uri(a[0]?.ToString() ?? throw context.NewReferenceError("At least one parameter expected");
     return new ClrProxy(uri);
-}, "add");
+}, "createUri");
 
 Console.WriteLine(context.FastEval("var uri = createUri('https://yantrajs.com'); uri.host"));
 
