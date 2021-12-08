@@ -44,3 +44,10 @@ Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% i
 23. CSX Module support
 
 `*` Most JavaScript today is available in strict mode, we do not feel any need to support non strict mode as modules are strict by default.
+
+# Unsupported
+Following cases are not supported due to differences in V8 and DotNet.
+1. Date.prototype.setFullYear(0) not supported as .NET DateTime does not support setting year to 0. It will set to an Invalid Date.
+2. Currently, Intl.DateTimeFormat of ECMA script is not supported. However, you can use .Net String Formats.
+3. Minimum Date in .NET is 01/01/0001 and maximum date is 31/12/9999. However, other JavaScript engines support dates beyond this date range. We are using .NET's inbuilt DateTime for JavaScript's Date, hence we cannot provide true EcmaScript Date range.
+4. Double precision is different in double compared to V8, so edge cases of number arithmetic provides slightly different results compared to V8.
