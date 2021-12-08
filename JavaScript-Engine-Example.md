@@ -123,6 +123,7 @@ Basic type conversions are as follow.
 | CLR Type                                               	| JavaScript                   	|
 |--------------------------------------------------------	|------------------------------	|
 | byte, sbyte, short, ushort, int, uint, double, float,  	| number                       	|
+| boolean                                                   	| boolean                      	|
 | enum                                                   	| string                       	|
 | long, ulong                                            	| BigInt                       	|
 | string, char                                           	| string                       	|
