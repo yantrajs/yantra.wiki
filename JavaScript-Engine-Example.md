@@ -140,7 +140,7 @@ Yantra gives higher precedence to CSX module over JavaScript module with same fi
 
 ## CSX Module Delegate Export
 
-CSX module can have a `ModuleDelegate` defined as `void Module(JSValue exports, JSValue require, JSValue module, string __filename, string __dirname)`.
+CSX module can have a `ModuleDelegate` defined as `Task Module(JSModule module)`.
 
 This is helpful when you want to load other JavaScript modules and invoke a custom logic. Importing other CSX files inside CSX are not supported, this is by design as we want to maintain dependency as JavaScript modules and do not want to create dependency graph of CSX.
 
@@ -148,24 +148,27 @@ This is helpful when you want to load other JavaScript modules and invoke a cust
 #r "nuget: YantraJS.Core,1.0.18"
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using YantraJS.Core;
 using YantraJS.Core.Clr;
 
-static void Module(JSValue exports, JSValue require, JSValue module, string __filename, string __dirname) {
+static async Task Module(JSModule module) {
 
     // load some other JavaScript module    
-    var importedModule = require.Call(new JSString("other-module"));
+    var importedModule = await module.ImportAsync("other-module");
     var importedFun = importedModule["namedImport"]
 
     // named export
-    exports["namedExport"] = JSNumber.Zero;
+    module.Exports["namedExport"] = JSNumber.Zero;
 
     // export *
-    module[KeyStrings.exports] = new JSFunction((in Arguments a) => {
+    module.Export = new JSFunction((in Arguments a) => {
         // do something here...
         // a.This is `this`
         return JSUndefined.Value;
     }, "Function Description");
+
+
 }
 
 return (JSModuleDelegate)Module;
