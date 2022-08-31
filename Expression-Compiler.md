@@ -31,3 +31,6 @@ This is same as `CompileToMethod` of Linq.
 
 ### CompileToInstanceMethod
 You can compile lambda with `this` parameter to an instance method.
+
+For More,
+https://www.webatoms.in/blog/yantra-js/Yantra-Expression-Compiler-for-DotNet-2j#contextId=0
