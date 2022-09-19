@@ -41,7 +41,7 @@ Currently we are seeing more than 70% conformance to ECMAScript, reaching 100% i
 20. Optional parameters
 21. Tail call optimization
 22. Many ES5 + ES6 features
-23. CommonJS Module Support
+23. CommonJS & ES6 Module Support
 24. Easily marshal CLR Object to JavaScript and other way around
 25. CSX Module support
 26. Mixed module system, YantraJS supports `require` and `import`.
