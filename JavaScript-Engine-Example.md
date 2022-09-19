@@ -19,32 +19,39 @@ context["add"] = new JSFunction((in Arguments a) => {
     );
 });
 
-var result = context.FastEval("add(4,5)", "script.js");
+var result = context.Eval("add(4,5)", "script.js");
 ```
 
 ## Asynchronous
 
 In order to use `setTimeout` or `Promise`, context needs a `SynchronizationContext`. So either `SynchronizationContext.Current` must be non null or you must provide while constructing `JSContext`.
 
-### FastEval
-
-If `SynchronizationContext` is present, for example if you are invoking script in a UI Thread, then you can use `FastEval` and convert result into `Task` and await on it as shown below.
-
-```c#
-var context = new JSContext();
-
-var r = context.FastEval("some async code", "script.js");
-
-var result = await (r is JSPromise promise).Task;
-```
-
 ### Eval
-In absence of `SynchronizationContext` you can use `Eval` method which will execute JavaScript code synchronously along with new SynchronizationContext, and it will return after all `setTimeout`/`setInterval` methods or `Promises` are resolved. This method is not asynchronous.
+
+If `SynchronizationContext` is present, for example if you are invoking script in a UI Thread, then you can use `Eval` and convert result into `Task` and await on it as shown below.
+
 ```c#
 var context = new JSContext();
 
 var r = context.Eval("some async code", "script.js");
+
+var result = await (r is JSPromise promise).Task;
 ```
+
+### ExecuteAsync
+In absence of `SynchronizationContext` you can use `ExecuteAsync` method which will execute JavaScript code synchronously along with new SynchronizationContext, and it will return after all `setTimeout`/`setInterval` methods or `Promises` are resolved. This method is not asynchronous.
+```c#
+var context = new JSContext();
+
+var r = await context.ExecuteAsync("some async code", "script.js");
+```
+You can use `Execute` which runs its own AsyncPump to convert async to sync.
+```c#
+var context = new JSContext();
+
+var r = context.Execute("some async code", "script.js");
+```
+
 
 ## Arguments Object
 
@@ -68,7 +75,7 @@ context["add"] = context.CreateFunction((in Arguments a) => {
     return new JSNumber(result);
 }, "add");
 
-Console.WriteLine(context.FastEval("add(1,2,3)"));
+Console.WriteLine(context.Eval("add(1,2,3)"));
 
 ```
 
@@ -83,7 +90,7 @@ context["createUri"] = context.CreateFunction((in Arguments a) => {
     return new ClrProxy(uri);
 }, "createUri");
 
-Console.WriteLine(context.FastEval("var uri = createUri('https://yantrajs.com'); uri.host"));
+Console.WriteLine(context.Eval("var uri = createUri('https://yantrajs.com'); uri.host"));
 
 ```
 
