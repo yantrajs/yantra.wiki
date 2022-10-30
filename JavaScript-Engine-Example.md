@@ -101,6 +101,19 @@ All CLR public methods/properties are available in JavaScript as camel case to m
 
 To use Modules, you can create `JSModuleContext`. This context exposes `clr` module which has following features.
 
+## Setup `JSModuleContext`
+```c#
+var rootFolder = "... global folder to load node_modules from ... , set this to global npm installed";
+var context = new JSModuleContext(rootFolder);
+
+var currentWorkingDirectory = ".... project folder..  that contains local node_modules";
+var scriptPath = "... actual script location";
+var result = await context.RunAsync(currentWorkingDirectory,  scriptPath);
+
+// result contains exports....
+
+```
+
 ### clr.getClass
 
 ```javascript
